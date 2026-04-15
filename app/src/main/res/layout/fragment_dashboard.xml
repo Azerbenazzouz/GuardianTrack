@@ -36,13 +36,70 @@
         app:layout_constraintStart_toEndOf="@id/tv_service_state_label" />
 
     <TextView
+        android:id="@+id/tv_sensors_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Capteurs"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tv_service_state_label" />
+
+    <TextView
+        android:id="@+id/tv_sensors_state"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:text="Accéléromètre OK, gyroscope OK"
+        app:layout_constraintBaseline_toBaselineOf="@id/tv_sensors_label"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/tv_sensors_label" />
+
+    <TextView
+        android:id="@+id/tv_battery_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Batterie"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tv_sensors_label" />
+
+    <TextView
+        android:id="@+id/tv_battery_state"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:text="100%"
+        app:layout_constraintBaseline_toBaselineOf="@id/tv_battery_label"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/tv_battery_label" />
+
+    <TextView
+        android:id="@+id/tv_gps_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="GPS"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tv_battery_label" />
+
+    <TextView
+        android:id="@+id/tv_gps_state"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:text="Inactif"
+        app:layout_constraintBaseline_toBaselineOf="@id/tv_gps_label"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/tv_gps_label" />
+
+    <TextView
         android:id="@+id/tv_last_incident_label"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         android:text="Dernier incident"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tv_service_state_label" />
+        app:layout_constraintTop_toBottomOf="@id/tv_gps_label" />
 
     <TextView
         android:id="@+id/tv_last_incident"

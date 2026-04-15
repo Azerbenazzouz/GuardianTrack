@@ -5,7 +5,6 @@
       "files": [
         ".idea/deploymentTargetSelector.xml",
         "app/src/main/java/com/guardian/track/data/local/datastore/PreferencesManager.kt",
-        "FEATURES_GAP_PLAN.md",
         ".vscode/changelists.json",
         "docs/GuardianTrack_Enonce.pdf",
         "docs/GuardianTrack_Enonce_extracted.txt",
@@ -32,7 +31,10 @@
         "app/src/main/res/layout/fragment_settings.xml",
         "app/src/main/res/drawable/bg_input_field.xml",
         "app/src/main/java/com/guardian/track/ui/settings/SettingsFragment.kt",
-        "app/src/main/java/com/guardian/track/ui/settings/SettingsViewModel.kt"
+        "app/src/main/java/com/guardian/track/ui/settings/SettingsViewModel.kt",
+        "app/src/main/java/com/guardian/track/ui/dashboard/DashboardFragment.kt",
+        "app/src/main/java/com/guardian/track/ui/dashboard/DashboardViewModel.kt",
+        "app/src/main/res/layout/fragment_dashboard.xml"
       ]
     }
   ],

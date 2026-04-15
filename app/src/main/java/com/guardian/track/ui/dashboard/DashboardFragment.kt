@@ -44,6 +44,38 @@ class DashboardFragment : Fragment() {
         }
     }
 
+    private fun formatSensorState(state: DashboardUiState): String {
+        val accelerometerState = if (state.accelerometerAvailable) {
+            "accéléromètre OK"
+        } else {
+            "accéléromètre indisponible"
+        }
+
+        val gyroscopeState = if (state.gyroscopeAvailable) {
+            "gyroscope OK"
+        } else {
+            "gyroscope indisponible"
+        }
+
+        return "$accelerometerState, $gyroscopeState"
+    }
+
+    private fun formatBatteryState(state: DashboardUiState): String {
+        return if (state.batteryLevel >= 0) {
+            "${state.batteryLevel}%"
+        } else {
+            "Indisponible"
+        }
+    }
+
+    private fun formatGpsState(state: DashboardUiState): String {
+        return if (state.gpsEnabled) {
+            "Actif"
+        } else {
+            "Inactif"
+        }
+    }
+
     private fun observeState() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -53,6 +85,9 @@ class DashboardFragment : Fragment() {
                     } else {
                         getString(com.guardian.track.R.string.service_off)
                     }
+                    binding.tvSensorsState.text = formatSensorState(state)
+                    binding.tvBatteryState.text = formatBatteryState(state)
+                    binding.tvGpsState.text = formatGpsState(state)
                     binding.tvLastIncident.text = state.lastIncidentTime?.let {
                         DateFormat.getDateTimeInstance().format(Date(it))
                     } ?: getString(com.guardian.track.R.string.no_incident)

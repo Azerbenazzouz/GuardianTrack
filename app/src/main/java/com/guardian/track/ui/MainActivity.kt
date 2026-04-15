@@ -8,6 +8,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
+import android.util.Log
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
@@ -19,7 +20,6 @@ import com.guardian.track.ui.dashboard.DashboardFragment
 import com.guardian.track.ui.history.HistoryFragment
 import com.guardian.track.ui.settings.SettingsFragment
 import dagger.hilt.android.AndroidEntryPoint
-import timber.log.Timber
 
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
@@ -29,7 +29,7 @@ class MainActivity : AppCompatActivity() {
     private val locationPermissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted ->
             if (isGranted) {
-                Timber.d("Location permission granted")
+                Log.d("permission","Location permission granted")
             } else {
                 handlePermissionDenied("Location")
             }
@@ -38,7 +38,7 @@ class MainActivity : AppCompatActivity() {
     private val smsPermissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted ->
             if (isGranted) {
-                Timber.d("SMS permission granted")
+                Log.d("permission","SMS permission granted")
             } else {
                 handlePermissionDenied("SMS")
             }
@@ -47,7 +47,7 @@ class MainActivity : AppCompatActivity() {
     private val notificationPermissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted ->
             if (isGranted) {
-                Timber.d("Notification permission granted")
+                Log.d("permission","Notification permission granted")
             }
         }
 
@@ -128,7 +128,7 @@ class MainActivity : AppCompatActivity() {
                 launcher.launch(permission)
             }
             .setNegativeButton("Cancel") { _, _ ->
-                Timber.d("Permission request cancelled: $title")
+                Log.d("permission","Permission request cancelled: $title")
             }
             .show()
     }
@@ -152,7 +152,7 @@ class MainActivity : AppCompatActivity() {
                     startActivity(intent)
                 }
                 .setNegativeButton("Cancel") { _, _ ->
-                    Timber.w("$permissionName permission permanently denied, using fallback behavior")
+                    Log.w("permission","$permissionName permission permanently denied, using fallback behavior")
                 }
                 .show()
         }
