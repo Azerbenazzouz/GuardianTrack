@@ -1,0 +1,40 @@
+{
+  "changelists": [
+    {
+      "name": "Default",
+      "files": [
+        ".idea/deploymentTargetSelector.xml",
+        "app/src/main/java/com/guardian/track/data/local/datastore/PreferencesManager.kt",
+        "FEATURES_GAP_PLAN.md",
+        ".vscode/changelists.json",
+        "docs/GuardianTrack_Enonce.pdf",
+        "docs/GuardianTrack_Enonce_extracted.txt",
+        "app/src/main/java/com/guardian/track/service/LocationProvider.kt",
+        "app/src/main/java/com/guardian/track/service/LocationProviderImpl.kt",
+        "app/src/main/java/com/guardian/track/service/EmergencySmsService.kt",
+        "app/src/main/java/com/guardian/track/service/EmergencySmsServiceImpl.kt",
+        "app/src/main/java/com/guardian/track/service/ExportService.kt",
+        "app/src/main/java/com/guardian/track/service/ExportServiceImpl.kt",
+        "app/src/main/java/com/guardian/track/di/AppModule.kt",
+        "app/build.gradle.kts",
+        "app/src/main/AndroidManifest.xml",
+        "app/src/main/java/com/guardian/track/service/SurveillanceService.kt",
+        "app/src/main/java/com/guardian/track/data/repository/IncidentRepository.kt",
+        "app/src/main/java/com/guardian/track/receiver/BatteryLowReceiver.kt",
+        "app/src/main/java/com/guardian/track/GuardianTrackApplication.kt",
+        "app/src/main/java/com/guardian/track/ui/MainActivity.kt",
+        "app/src/main/res/navigation/nav_graph.xml",
+        "app/src/main/java/com/guardian/track/ui/history/IncidentAdapter.kt",
+        "app/src/main/res/layout/item_incident.xml",
+        "app/src/main/res/layout/fragment_history.xml",
+        "app/src/main/java/com/guardian/track/ui/history/HistoryFragment.kt",
+        "app/src/main/java/com/guardian/track/ui/history/HistoryViewModel.kt",
+        "app/src/main/res/layout/fragment_settings.xml",
+        "app/src/main/res/drawable/bg_input_field.xml",
+        "app/src/main/java/com/guardian/track/ui/settings/SettingsFragment.kt",
+        "app/src/main/java/com/guardian/track/ui/settings/SettingsViewModel.kt"
+      ]
+    }
+  ],
+  "active": "Default"
+}

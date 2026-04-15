@@ -12,7 +12,9 @@ import javax.inject.Inject
 
 data class SettingsUiState(
     val threshold: Float = 15.0f,
-    val simulationMode: Boolean = true
+    val simulationMode: Boolean = true,
+    val darkMode: Boolean = true,
+    val emergencyNumber: String = "+21656793609"
 )
 
 @HiltViewModel
@@ -34,6 +36,16 @@ class SettingsViewModel @Inject constructor(
                 _uiState.value = _uiState.value.copy(simulationMode = it)
             }
         }
+        viewModelScope.launch {
+            preferencesManager.darkMode.collect {
+                _uiState.value = _uiState.value.copy(darkMode = it)
+            }
+        }
+        viewModelScope.launch {
+            preferencesManager.emergencyNumber.collect {
+                _uiState.value = _uiState.value.copy(emergencyNumber = it)
+            }
+        }
     }
 
     fun setSimulationMode(enabled: Boolean) {
@@ -41,4 +53,23 @@ class SettingsViewModel @Inject constructor(
             preferencesManager.setSmsSimulationMode(enabled)
         }
     }
+
+    fun setThreshold(threshold: Float) {
+        viewModelScope.launch {
+            preferencesManager.setSensitivityThreshold(threshold)
+        }
+    }
+
+    fun setDarkMode(enabled: Boolean) {
+        viewModelScope.launch {
+            preferencesManager.setDarkMode(enabled)
+        }
+    }
+
+    fun setEmergencyNumber(number: String) {
+        viewModelScope.launch {
+            preferencesManager.setEmergencyNumber(number)
+        }
+    }
 }
+

@@ -14,6 +14,7 @@ import com.guardian.track.GuardianTrackApplication
 import com.guardian.track.R
 import com.guardian.track.data.local.datastore.PreferencesManager
 import com.guardian.track.data.local.entity.IncidentEntity
+import com.guardian.track.data.remote.NetworkResult
 import com.guardian.track.data.repository.IncidentRepository
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
@@ -22,6 +23,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import timber.log.Timber
 import javax.inject.Inject
 import kotlin.math.sqrt
 
@@ -33,6 +35,9 @@ class SurveillanceService : Service(), SensorEventListener {
 
     @Inject
     lateinit var preferencesManager: PreferencesManager
+
+    @Inject
+    lateinit var locationProvider: LocationProvider
 
     private lateinit var sensorManager: SensorManager
     private var accelerometer: Sensor? = null
@@ -97,11 +102,29 @@ class SurveillanceService : Service(), SensorEventListener {
 
     private fun onFallDetected() {
         serviceScope.launch {
+            // Try to get current location
+            val location = locationProvider.getCurrentLocation()
+            
+            val (latitude, longitude) = when (location) {
+                is NetworkResult.Success -> {
+                    Pair(location.data.latitude, location.data.longitude)
+                }
+
+                is NetworkResult.Error -> {
+                    Timber.w("Could not obtain location: ${location.message}, using fallback 0.0/0.0")
+                    Pair(0.0, 0.0)
+                }
+
+                is NetworkResult.Loading -> {
+                    Pair(0.0, 0.0)
+                }
+            }
+
             val incident = IncidentEntity(
                 timestamp = System.currentTimeMillis(),
                 type = "FALL",
-                latitude = 0.0,
-                longitude = 0.0,
+                latitude = latitude,
+                longitude = longitude,
                 isSynced = false
             )
             incidentRepository.insertIncident(incident)

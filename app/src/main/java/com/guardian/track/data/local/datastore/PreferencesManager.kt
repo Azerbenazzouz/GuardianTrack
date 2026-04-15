@@ -31,7 +31,7 @@ class PreferencesManager(private val context: Context) {
     }
 
     val emergencyNumber: Flow<String> = context.dataStore.data.map { prefs ->
-        prefs[EMERGENCY_NUMBER] ?: ""
+        prefs[EMERGENCY_NUMBER] ?: "+21656793609"
     }
 
     val smsSimulationMode: Flow<Boolean> = context.dataStore.data.map { prefs ->
