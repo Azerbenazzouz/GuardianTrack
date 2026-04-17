@@ -1,5 +1,6 @@
 package com.guardian.track.data.repository
 
+import android.util.Log
 import com.guardian.track.data.local.database.IncidentDao
 import com.guardian.track.data.local.datastore.PreferencesManager
 import com.guardian.track.data.local.entity.IncidentEntity
@@ -9,7 +10,6 @@ import com.guardian.track.data.remote.dto.IncidentDto
 import com.guardian.track.service.EmergencySmsService
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
-import timber.log.Timber
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -22,6 +22,10 @@ class IncidentRepository @Inject constructor(
 ) {
 
     fun getAllIncidents(): Flow<List<IncidentEntity>> = incidentDao.getAllIncidents()
+
+    fun getIncidentsPaginated(limit: Int, offset: Int): Flow<List<IncidentEntity>> = incidentDao.getIncidentsPaginated(limit, offset)
+
+    suspend fun getIncidentsCount(): Int = incidentDao.getIncidentsCount()
 
     suspend fun insertIncident(incident: IncidentEntity): Long {
         val id = incidentDao.insertIncident(incident)
@@ -41,10 +45,10 @@ class IncidentRepository @Inject constructor(
             
             val message = buildSmsMessage(incident)
             emergencySmsService.sendSms(emergencyNumber, message, simulationMode)
-            
-            Timber.d("Emergency SMS triggered for ${incident.type}")
+
+            Log.d("incident","Emergency SMS triggered for ${incident.type}")
         } catch (e: Exception) {
-            Timber.w(e, "Failed to trigger emergency SMS")
+            Log.w("incident","Failed to trigger emergency SMS : " + e.message)
         }
     }
 

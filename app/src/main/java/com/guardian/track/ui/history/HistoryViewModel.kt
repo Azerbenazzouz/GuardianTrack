@@ -5,25 +5,80 @@ import androidx.lifecycle.viewModelScope
 import com.guardian.track.data.local.entity.IncidentEntity
 import com.guardian.track.data.repository.IncidentRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+
+data class HistoryUiState(
+    val incidents: List<IncidentEntity> = emptyList(),
+    val currentPage: Int = 0,
+    val totalCount: Int = 0,
+    val isLoading: Boolean = false,
+    val pageSize: Int = 15
+)
 
 @HiltViewModel
 class HistoryViewModel @Inject constructor(
     private val repository: IncidentRepository
 ) : ViewModel() {
 
-    val incidents: StateFlow<List<IncidentEntity>> = repository.getAllIncidents()
-        .map { it.take(30) }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+    private val _uiState = MutableStateFlow(HistoryUiState())
+    val uiState: StateFlow<HistoryUiState> = _uiState.asStateFlow()
+
+    init {
+        loadFirstPage()
+    }
+
+    fun loadFirstPage() {
+        _uiState.update { it.copy(currentPage = 0, incidents = emptyList()) }
+        loadPage(0)
+    }
+
+    fun loadNextPage() {
+        val currentPage = _uiState.value.currentPage
+        val pageSize = _uiState.value.pageSize
+        val totalCount = _uiState.value.totalCount
+        val nextPage = currentPage + 1
+        val offset = nextPage * pageSize
+
+        if (offset < totalCount) {
+            loadPage(nextPage)
+        }
+    }
+
+    private fun loadPage(page: Int) {
+        viewModelScope.launch {
+            _uiState.update { it.copy(isLoading = true) }
+            
+            val pageSize = _uiState.value.pageSize
+            val offset = page * pageSize
+            val totalCount = repository.getIncidentsCount()
+            
+            repository.getIncidentsPaginated(pageSize, offset).collect { incidents ->
+                _uiState.update { state ->
+                    state.copy(
+                        incidents = if (page == 0) incidents else (state.incidents + incidents),
+                        currentPage = page,
+                        totalCount = totalCount,
+                        isLoading = false
+                    )
+                }
+            }
+        }
+    }
 
     fun deleteIncident(incident: IncidentEntity) {
         viewModelScope.launch {
             repository.deleteIncident(incident)
+            _uiState.update { state ->
+                state.copy(
+                    incidents = state.incidents.filter { it.id != incident.id },
+                    totalCount = (state.totalCount - 1).coerceAtLeast(0)
+                )
+            }
         }
     }
 }

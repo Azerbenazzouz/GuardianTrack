@@ -9,6 +9,7 @@ import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 import android.os.IBinder
+import android.util.Log
 import androidx.core.app.NotificationCompat
 import com.guardian.track.GuardianTrackApplication
 import com.guardian.track.R
@@ -23,7 +24,6 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import timber.log.Timber
 import javax.inject.Inject
 import kotlin.math.sqrt
 
@@ -111,7 +111,7 @@ class SurveillanceService : Service(), SensorEventListener {
                 }
 
                 is NetworkResult.Error -> {
-                    Timber.w("Could not obtain location: ${location.message}, using fallback 0.0/0.0")
+                    Log.w("SurveillanceService","Could not obtain location: ${location.message}, using fallback 0.0/0.0")
                     Pair(0.0, 0.0)
                 }
 

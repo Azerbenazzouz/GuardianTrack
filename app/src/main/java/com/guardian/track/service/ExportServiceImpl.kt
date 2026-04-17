@@ -5,10 +5,10 @@ import android.content.Context
 import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
+import android.util.Log
 import androidx.documentfile.provider.DocumentFile
 import com.guardian.track.data.local.entity.IncidentEntity
 import com.guardian.track.data.remote.NetworkResult
-import timber.log.Timber
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -30,13 +30,13 @@ class ExportServiceImpl(
 
             val uri = saveFileToDocuments(fileName, content, "text/csv")
             if (uri != null) {
-                Timber.d("CSV export saved: $uri")
+                Log.d("Export","CSV export saved: $uri")
                 NetworkResult.Success(uri)
             } else {
                 NetworkResult.Error("Failed to save CSV file")
             }
         } catch (e: Exception) {
-            Timber.e(e, "CSV export failed")
+            Log.e("export", "CSV export failed : " + e.message)
             NetworkResult.Error("Export error: ${e.message}")
         }
     }
@@ -50,13 +50,13 @@ class ExportServiceImpl(
 
             val uri = saveFileToDocuments(fileName, content, "text/plain")
             if (uri != null) {
-                Timber.d("TXT export saved: $uri")
+                Log.d("export","TXT export saved: $uri")
                 NetworkResult.Success(uri)
             } else {
                 NetworkResult.Error("Failed to save TXT file")
             }
         } catch (e: Exception) {
-            Timber.e(e, "TXT export failed")
+            Log.e("export", "TXT export failed" + e.message)
             NetworkResult.Error("Export error: ${e.message}")
         }
     }
@@ -139,7 +139,7 @@ class ExportServiceImpl(
                 null
             }
         } catch (e: Exception) {
-            Timber.e(e, "MediaStore save failed")
+            Log.e("export","MediaStore save failed" + e.message)
             null
         }
     }
@@ -156,7 +156,7 @@ class ExportServiceImpl(
             file.writeText(content)
             file.absolutePath
         } catch (e: Exception) {
-            Timber.e(e, "Legacy save failed")
+            Log.e("export", "Legacy save failed : " + e.message)
             null
         }
     }

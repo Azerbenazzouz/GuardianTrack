@@ -11,7 +11,8 @@ import java.text.DateFormat
 import java.util.Date
 
 class IncidentAdapter(
-    private val onDeleteClick: (IncidentEntity) -> Unit
+    private val onDeleteClick: (IncidentEntity) -> Unit,
+    private val onSwipeDelete: ((IncidentEntity, (Boolean) -> Unit) -> Unit)? = null
 ) : ListAdapter<IncidentEntity, IncidentAdapter.IncidentViewHolder>(IncidentDiffCallback()) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): IncidentViewHolder {
@@ -29,8 +30,10 @@ class IncidentAdapter(
     ) : RecyclerView.ViewHolder(binding.root) {
 
         private val dateFormat = DateFormat.getDateTimeInstance()
+        private var currentIncident: IncidentEntity? = null
 
         fun bind(incident: IncidentEntity) {
+            currentIncident = incident
             binding.apply {
                 tvIncidentId.text = "#${incident.id}"
                 tvIncidentType.text = incident.type
@@ -39,10 +42,12 @@ class IncidentAdapter(
                 tvIncidentStatus.text = if (incident.isSynced) "✓ Synced" else "⏳ Pending"
                 
                 btnDeleteIncident.setOnClickListener {
-                    onDeleteClick(incident)
+                    currentIncident?.let { onDeleteClick(it) }
                 }
             }
         }
+
+        fun getIncident(): IncidentEntity? = currentIncident
     }
 
     class IncidentDiffCallback : DiffUtil.ItemCallback<IncidentEntity>() {
