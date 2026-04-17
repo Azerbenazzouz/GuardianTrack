@@ -25,10 +25,24 @@ class IncidentRepository @Inject constructor(
 
     suspend fun insertIncident(incident: IncidentEntity): Long {
         val id = incidentDao.insertIncident(incident)
+        val savedIncident = incident.copy(id = id)
         
         // Trigger emergency SMS for critical incidents
         if (incident.type == "FALL" || incident.type == "BATTERY") {
             triggerEmergencySms(incident)
+        }
+
+        // Best-effort immediate sync; if it fails, worker retries later from local DB.
+        when (val syncResult = syncIncident(savedIncident)) {
+            is NetworkResult.Success -> {
+                Log.d("incident", "Incident synced immediately (id=$id)")
+            }
+
+            is NetworkResult.Error -> {
+                Log.w("incident", "Immediate sync failed for id=$id: ${syncResult.message}")
+            }
+
+            is NetworkResult.Loading -> Unit
         }
         
         return id

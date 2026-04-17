@@ -36,12 +36,13 @@ Le projet lit l'URL API depuis local.properties.
 Ajoutez ou verifiez la cle suivante:
 
 ```properties
-API_BASE_URL=https://your-api-url.mockapi.io/api/v1/
+API_BASE_URL=https://69e1fc3eb1cb62b9f3179b68.mockapi.io/v1/
 ```
 
 Important:
 
 - Ne pas versionner local.properties (fichier local)
+- Creer la ressource MockAPI `incidents` (endpoint final: `https://69e1fc3eb1cb62b9f3179b68.mockapi.io/v1/incidents`)
 - Verifier que votre endpoint accepte les requetes JSON attendues
 
 ## Commandes utiles

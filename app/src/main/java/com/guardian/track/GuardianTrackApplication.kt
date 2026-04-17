@@ -7,6 +7,7 @@ import android.os.Build
 import androidx.hilt.work.HiltWorkerFactory
 import androidx.work.Configuration
 import dagger.hilt.android.HiltAndroidApp
+import com.guardian.track.worker.SyncWorker
 import javax.inject.Inject
 
 @HiltAndroidApp
@@ -28,6 +29,8 @@ class GuardianTrackApplication : Application(), Configuration.Provider {
     override fun onCreate() {
         super.onCreate()
         createNotificationChannel()
+        SyncWorker.enqueuePeriodic(this)
+        SyncWorker.enqueueImmediate(this)
     }
 
     private fun createNotificationChannel() {

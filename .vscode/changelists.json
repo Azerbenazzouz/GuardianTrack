@@ -3,18 +3,12 @@
     {
       "name": "Default",
       "files": [
-        "docs/GuardianTrack_Enonce.pdf",
-        "docs/GuardianTrack_Enonce_extracted.txt",
-        "app/src/main/java/com/guardian/track/ui/history/IncidentAdapter.kt",
-        "app/src/main/java/com/guardian/track/ui/history/HistoryViewModel.kt",
-        "app/src/main/java/com/guardian/track/data/local/database/IncidentDao.kt",
+        "app/build.gradle.kts",
         ".vscode/changelists.json",
-        "app/src/main/java/com/guardian/track/data/repository/IncidentRepository.kt",
-        "app/src/main/java/com/guardian/track/ui/history/HistoryFragment.kt",
-        "app/src/main/res/layout/fragment_history.xml",
-        "app/src/main/AndroidManifest.xml",
-        "app/src/main/java/com/guardian/track/service/ExportServiceImpl.kt",
-        "app/src/main/java/com/guardian/track/service/SurveillanceService.kt"
+        "README.md",
+        "app/src/main/java/com/guardian/track/worker/SyncWorker.kt",
+        "app/src/main/java/com/guardian/track/GuardianTrackApplication.kt",
+        "app/src/main/java/com/guardian/track/data/repository/IncidentRepository.kt"
       ]
     }
   ],

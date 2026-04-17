@@ -26,7 +26,10 @@ android {
         if (localPropertiesFile.exists()) {
             localPropertiesFile.inputStream().use { properties.load(it) }
         }
-        val apiBaseUrl = properties.getProperty("API_BASE_URL", "https://example.com/api/v1/")
+        val apiBaseUrl = properties.getProperty(
+            "API_BASE_URL",
+            "https://69e1fc3eb1cb62b9f3179b68.mockapi.io/v1/"
+        )
         buildConfigField("String", "API_BASE_URL", "\"$apiBaseUrl\"")
     }
 
