@@ -23,10 +23,6 @@ class IncidentRepository @Inject constructor(
 
     fun getAllIncidents(): Flow<List<IncidentEntity>> = incidentDao.getAllIncidents()
 
-    fun getIncidentsPaginated(limit: Int, offset: Int): Flow<List<IncidentEntity>> = incidentDao.getIncidentsPaginated(limit, offset)
-
-    suspend fun getIncidentsCount(): Int = incidentDao.getIncidentsCount()
-
     suspend fun insertIncident(incident: IncidentEntity): Long {
         val id = incidentDao.insertIncident(incident)
         

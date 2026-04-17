@@ -11,7 +11,10 @@
         ".vscode/changelists.json",
         "app/src/main/java/com/guardian/track/data/repository/IncidentRepository.kt",
         "app/src/main/java/com/guardian/track/ui/history/HistoryFragment.kt",
-        "app/src/main/res/layout/fragment_history.xml"
+        "app/src/main/res/layout/fragment_history.xml",
+        "app/src/main/AndroidManifest.xml",
+        "app/src/main/java/com/guardian/track/service/ExportServiceImpl.kt",
+        "app/src/main/java/com/guardian/track/service/SurveillanceService.kt"
       ]
     }
   ],

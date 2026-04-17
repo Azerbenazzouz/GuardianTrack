@@ -16,12 +16,6 @@ interface IncidentDao {
     @Query("SELECT * FROM incidents ORDER BY timestamp DESC")
     fun getAllIncidents(): Flow<List<IncidentEntity>>
 
-    @Query("SELECT * FROM incidents ORDER BY timestamp DESC LIMIT :limit OFFSET :offset")
-    fun getIncidentsPaginated(limit: Int, offset: Int): Flow<List<IncidentEntity>>
-
-    @Query("SELECT COUNT(*) FROM incidents")
-    suspend fun getIncidentsCount(): Int
-
     @Query("SELECT * FROM incidents WHERE isSynced = 0")
     suspend fun getUnsyncedIncidents(): List<IncidentEntity>
 

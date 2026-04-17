@@ -8,6 +8,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -52,20 +53,21 @@ class HistoryViewModel @Inject constructor(
     private fun loadPage(page: Int) {
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true) }
-            
+
             val pageSize = _uiState.value.pageSize
-            val offset = page * pageSize
-            val totalCount = repository.getIncidentsCount()
-            
-            repository.getIncidentsPaginated(pageSize, offset).collect { incidents ->
-                _uiState.update { state ->
-                    state.copy(
-                        incidents = if (page == 0) incidents else (state.incidents + incidents),
-                        currentPage = page,
-                        totalCount = totalCount,
-                        isLoading = false
-                    )
-                }
+            val allIncidents = repository.getAllIncidents().first()
+            val totalCount = allIncidents.size
+            val fromIndex = (page * pageSize).coerceAtMost(totalCount)
+            val toIndex = (fromIndex + pageSize).coerceAtMost(totalCount)
+            val incidentsPage = allIncidents.subList(fromIndex, toIndex)
+
+            _uiState.update { state ->
+                state.copy(
+                    incidents = if (page == 0) incidentsPage else (state.incidents + incidentsPage),
+                    currentPage = page,
+                    totalCount = totalCount,
+                    isLoading = false
+                )
             }
         }
     }
