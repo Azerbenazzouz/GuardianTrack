@@ -3,11 +3,11 @@ package com.guardian.track.service
 import android.app.NotificationManager
 import android.content.Context
 import android.telephony.SmsManager
+import android.util.Log
 import androidx.core.app.NotificationCompat
 import com.guardian.track.GuardianTrackApplication.Companion.NOTIFICATION_CHANNEL_ID
 import com.guardian.track.R
 import com.guardian.track.data.remote.NetworkResult
-import timber.log.Timber
 
 class EmergencySmsServiceImpl(
     private val context: Context,
@@ -23,7 +23,7 @@ class EmergencySmsServiceImpl(
             if (simulationMode) {
                 // Simulation mode: notification + log
                 showSimulationNotification(phoneNumber, message)
-                Timber.d("SMS Simulation: To=$phoneNumber Message=$message")
+                Log.d("sms","SMS Simulation: To=$phoneNumber Message=$message")
                 NetworkResult.Success(Unit)
             } else {
                 // Real mode: send actual SMS
@@ -31,7 +31,7 @@ class EmergencySmsServiceImpl(
                 NetworkResult.Success(Unit)
             }
         } catch (e: Exception) {
-            Timber.e(e, "SMS send failed")
+            Log.e("sms",e.message + " SMS send failed")
             NetworkResult.Error("SMS failed: ${e.message}")
         }
     }
@@ -40,9 +40,9 @@ class EmergencySmsServiceImpl(
         try {
             val smsManager = context.getSystemService(SmsManager::class.java)
             smsManager.sendTextMessage(phoneNumber, null, message, null, null)
-            Timber.d("Real SMS sent to $phoneNumber")
+            Log.d("sms","Real SMS sent to $phoneNumber")
         } catch (e: Exception) {
-            Timber.e(e, "Failed to send real SMS")
+            Log.e("sms",e.message + "Failed to send real SMS")
             throw e
         }
     }
